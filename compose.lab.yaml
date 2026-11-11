@@ -1,0 +1,36 @@
+name: mcp-ch37-rag-lab
+services:
+  model:
+    image: ollama/ollama:0.12.11
+    volumes: [model-data:/root/.ollama]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  model-init:
+    image: ollama/ollama:0.12.11
+    environment:
+      OLLAMA_HOST: http://model:11434
+    command: [pull, "qwen2.5:0.5b"]
+    depends_on:
+      model: {condition: service_healthy}
+  lab:
+    build: ./backend
+    image: mcp-ch37-companion-backend:local
+    environment:
+      PYTHONPATH: /project/backend:/app
+      MODEL_URL: http://model:11434
+      RAG_MODEL: qwen2.5:0.5b
+      LANGSMITH_TRACING: "false"
+    volumes: [./backend:/project/backend:ro]
+    command: [python, /project/backend/rag_lab.py]
+    depends_on:
+      model-init: {condition: service_completed_successfully}
+    init: true
+volumes:
+  model-data:
+networks:
+  default:
+    ipam:
+      config: [{subnet: "10.251.137.0/24"}]

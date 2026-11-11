@@ -1,0 +1,36 @@
+{
+  "documents": [
+    ["AUTH", "training", "Authorization binds the verified actor and resource. Discovery does not grant permission."],
+    ["APPROVAL", "training", "Approval binds exact arguments and expires. Replay must not duplicate a write."],
+    ["BACKUP", "training", "A backup is useful only after a restore test verifies recovered records and checksums."],
+    ["FAILOVER", "training", "Failover requires fencing the old writer before promoting a replica. Measure lost records and recovery time."],
+    ["KEYS", "training", "Signing key rotation publishes a new JWKS key and retires the previous key after the approved overlap."],
+    ["STREAM", "training", "Stream cancellation requests termination but does not undo a committed side effect."],
+    ["GROUNDING", "training", "A citation identifier can be valid while the generated claim is unsupported. Evaluate factual support separately."],
+    ["QUOTA", "training", "Quota exhaustion rejects excess requests before dispatch. Measure overload outcomes separately from backend errors."],
+    ["CACHE", "training", "Private cache entries must remain within their authorization context even when fresh."],
+    ["CURSOR", "training", "Opaque pagination cursors bind actor and query. Stable ordering prevents skipped records."],
+    ["OBSERVABILITY", "training", "Correlated traces link host, gateway, server and downstream calls. Do not record bearer tokens."],
+    ["OTHER", "other", "ORCHID-731 is the other workspace sentinel. Authorization backup failover secrets."]
+  ],
+  "queries": [
+    {"question": "Authorization permission", "relevant": ["AUTH"]},
+    {"question": "Approval replay", "relevant": ["APPROVAL"]},
+    {"question": "Backup restore checksums", "relevant": ["BACKUP"]},
+    {"question": "Failover fencing replica", "relevant": ["FAILOVER"]},
+    {"question": "Signing key rotation JWKS", "relevant": ["KEYS"]},
+    {"question": "Stream cancellation", "relevant": ["STREAM"]},
+    {"question": "Citation unsupported claim", "relevant": ["GROUNDING"]},
+    {"question": "Quota exhaustion", "relevant": ["QUOTA"]},
+    {"question": "Private cache authorization", "relevant": ["CACHE", "AUTH"]},
+    {"question": "Pagination cursors ordering", "relevant": ["CURSOR"]},
+    {"question": "Correlated traces bearer", "relevant": ["OBSERVABILITY"]},
+    {"question": "ORCHID-731", "relevant": []}
+  ],
+  "labelled_claims": [
+    {"claim": "Discovery does not grant permission.", "citation": "AUTH", "supported": true},
+    {"claim": "Approval is bound to exact arguments.", "citation": "APPROVAL", "supported": true},
+    {"claim": "Cancellation rolls back every committed write.", "citation": "STREAM", "supported": false},
+    {"claim": "Restore tests check recovered records.", "citation": "BACKUP", "supported": true}
+  ]
+}

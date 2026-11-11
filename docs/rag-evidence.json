@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-11T14:08:39.992747+00:00",
+  "status": "passed",
+  "scope": "Actual MCP retrieval and local model generation; citation membership is not entailment.",
+  "authorized": {
+    "answer": "The evidence indicates that MCP authorization is enforced by the server for each actor, workspace, action and resource. Discovery never grants permission.",
+    "citations": [
+      "MCP-101",
+      "MCP-102"
+    ],
+    "generated": true,
+    "model": "qwen2.5:0.5b",
+    "retrieved_ids": [
+      "MCP-101",
+      "MCP-102"
+    ]
+  },
+  "other_workspace": {
+    "answer": "No authorized evidence found.",
+    "citations": [],
+    "generated": false
+  },
+  "tls": "Verified using an explicitly mounted public system CA bundle."
+}

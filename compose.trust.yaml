@@ -1,0 +1,9 @@
+services:
+  model:
+    environment:
+      SSL_CERT_FILE: /trust/ca.pem
+    volumes:
+      - type: bind
+        source: ${RAG_CA_BUNDLE:?Set RAG_CA_BUNDLE to an approved public CA PEM bundle}
+        target: /trust/ca.pem
+        read_only: true
