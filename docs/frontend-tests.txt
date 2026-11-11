@@ -1,0 +1,17 @@
+
+> mcp-ch37-engineering-knowledge-graph-assistant@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-2uRwQO
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 177ms
+ ✓ src/learning.test.tsx (10 tests) 410ms
+   ✓ Chapter learning requirements (10)
+     ✓ scores all answers and resets 384ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:33:19
+   Duration  1.56s (environment 38%, tests 26%, transform 19%, import 9%, setup 8%)
+

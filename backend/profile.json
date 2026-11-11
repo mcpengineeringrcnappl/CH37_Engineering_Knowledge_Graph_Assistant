@@ -1,0 +1,238 @@
+{
+  "chapter": 37,
+  "title": "Engineering Knowledge Graph Assistant",
+  "concept": "Agent Memory, RAG and Context Engineering",
+  "domain": "Enterprise Knowledge Management",
+  "policy": "Separate episodic and semantic memory enforce retention, provenance, tenant filters and deletion.",
+  "entities": [
+    "Document",
+    "entity",
+    "relation",
+    "memory item",
+    "source citation"
+  ],
+  "capabilities": [
+    {
+      "name": "knowledge_search",
+      "description": "Knowledge search",
+      "server": "primary"
+    },
+    {
+      "name": "graph_traversal",
+      "description": "graph traversal",
+      "server": "primary"
+    },
+    {
+      "name": "memory_read_write_policy",
+      "description": "memory read/write policy",
+      "server": "primary"
+    },
+    {
+      "name": "citation_retrieval",
+      "description": "citation retrieval",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "knowledge_graph-review",
+  "records": [
+    {
+      "id": "3e71ffae-dd11-44d7-8a3f-5348e5c46ce1",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Document / synthetic alpha",
+      "kind": "Document",
+      "data": {
+        "relations": [
+          {
+            "from": "gateway",
+            "to": "identity",
+            "citation": "doc-alpha#identity"
+          },
+          {
+            "from": "identity",
+            "to": "policy",
+            "citation": "doc-beta#policy"
+          },
+          {
+            "from": "policy",
+            "to": "gateway",
+            "citation": "doc-alpha#boundary"
+          }
+        ],
+        "citations": [
+          "sandbox://doc-alpha",
+          "sandbox://doc-beta"
+        ]
+      }
+    },
+    {
+      "id": "f958e1bb-0c4c-4e8b-bd90-c418db46d948",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Document / synthetic beta",
+      "kind": "Document",
+      "data": {
+        "relations": [
+          {
+            "from": "gateway",
+            "to": "identity",
+            "citation": "doc-alpha#identity"
+          },
+          {
+            "from": "identity",
+            "to": "policy",
+            "citation": "doc-beta#policy"
+          },
+          {
+            "from": "policy",
+            "to": "gateway",
+            "citation": "doc-alpha#boundary"
+          }
+        ],
+        "citations": [
+          "sandbox://doc-alpha",
+          "sandbox://doc-beta"
+        ]
+      }
+    },
+    {
+      "id": "af8804e4-2262-4f20-adcd-168559b55596",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Document / synthetic alpha",
+      "kind": "Document",
+      "data": {
+        "relations": [
+          {
+            "from": "gateway",
+            "to": "identity",
+            "citation": "doc-alpha#identity"
+          },
+          {
+            "from": "identity",
+            "to": "policy",
+            "citation": "doc-beta#policy"
+          },
+          {
+            "from": "policy",
+            "to": "gateway",
+            "citation": "doc-alpha#boundary"
+          }
+        ],
+        "citations": [
+          "sandbox://doc-alpha",
+          "sandbox://doc-beta"
+        ]
+      }
+    },
+    {
+      "id": "efa35a54-ae2a-4038-baa3-fe75bca2d8ef",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Document / synthetic beta",
+      "kind": "Document",
+      "data": {
+        "relations": [
+          {
+            "from": "gateway",
+            "to": "identity",
+            "citation": "doc-alpha#identity"
+          },
+          {
+            "from": "identity",
+            "to": "policy",
+            "citation": "doc-beta#policy"
+          },
+          {
+            "from": "policy",
+            "to": "gateway",
+            "citation": "doc-alpha#boundary"
+          }
+        ],
+        "citations": [
+          "sandbox://doc-alpha",
+          "sandbox://doc-beta"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "start": "gateway",
+    "depth": 2
+  },
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "start": {
+        "type": "string",
+        "default": "gateway",
+        "maxLength": 1000
+      },
+      "depth": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 4
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "relations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            },
+            "citation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "citation"
+          ]
+        }
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "relations",
+      "citations"
+    ]
+  },
+  "ui_port": 5210,
+  "api_port": 8037,
+  "accent": "#9d4c32",
+  "personas": [
+    "Software engineer",
+    "knowledge curator",
+    "platform owner"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
