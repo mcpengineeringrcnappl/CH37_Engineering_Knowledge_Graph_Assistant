@@ -52,13 +52,13 @@ def retrieve(question, documents=None):
     return Retrieval(documents=[Document(identifier=identifier, content=content) for identifier, content in rows])
 
 
-def server():
+def server(documents=None):
     application = MCPServer("scoped-engineering-retrieval", version="1.0.0")
 
     @application.tool(structured_output=True)
     def search_knowledge(question: str) -> Retrieval:
         """Search only the fixed training principal's authorized knowledge."""
-        return retrieve(question)
+        return retrieve(question, documents)
 
     return application
 
@@ -71,8 +71,11 @@ def checked_answer(value, documents):
     return answer
 
 
-async def answer_question(question):
-    parameters = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).resolve()), "--server"])
+async def answer_question(question, corpus_path=None):
+    arguments = [str(Path(__file__).resolve()), "--server"]
+    if corpus_path is not None:
+        arguments += ["--corpus", str(corpus_path)]
+    parameters = StdioServerParameters(command=sys.executable, args=arguments)
     async with Client(parameters) as client:
         result = await client.call_tool("search_knowledge", {"question": question})
     if result.is_error:
@@ -103,9 +106,11 @@ async def answer_question(question):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--server", action="store_true")
+    parser.add_argument("--corpus", type=Path)
     parser.add_argument("--question", default="How is MCP authorization enforced?")
     args = parser.parse_args()
     if args.server:
-        server().run(transport="stdio")
+        documents = json.loads(args.corpus.read_text())["documents"] if args.corpus else None
+        server(documents).run(transport="stdio")
     else:
-        print(json.dumps(asyncio.run(answer_question(args.question)), indent=2))
+        print(json.dumps(asyncio.run(answer_question(args.question, args.corpus)), indent=2))

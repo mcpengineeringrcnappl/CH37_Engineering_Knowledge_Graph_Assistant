@@ -1,0 +1,222 @@
+{
+  "recorded_at": "2026-11-12T01:26:21.127364+00:00",
+  "dataset": "Eight author-held-out synthetic questions; no tuning on these outputs; not an enterprise population estimate",
+  "fixture_sha256": "0cdd65650c286dace33ed5729e3675be659248dfc3d7722581d2583cf466f011",
+  "model_inventory": [
+    {
+      "name": "qwen2.5:0.5b",
+      "model": "qwen2.5:0.5b",
+      "modified_at": "2026-11-11T14:06:09.964664006Z",
+      "size": 397821319,
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "494.03M",
+        "quantization_level": "Q4_K_M"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "question": "Does finding a tool through discovery let an actor bypass authorization?",
+      "relevant": [
+        "AUTH"
+      ],
+      "output": {
+        "answer": "Yes, finding a tool through discovery can let an actor bypass authorization.",
+        "citations": [
+          "AUTH",
+          "STREAM",
+          "CURSOR"
+        ],
+        "generated": true,
+        "model": "qwen2.5:0.5b",
+        "retrieved_ids": [
+          "AUTH",
+          "STREAM",
+          "CURSOR"
+        ]
+      },
+      "retrieval": {
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "seconds": 45.333
+    },
+    {
+      "question": "After an approval expires, may replay duplicate the original write?",
+      "relevant": [
+        "APPROVAL"
+      ],
+      "output": {
+        "answer": "No, replay must not duplicate a write.",
+        "citations": [
+          "APPROVAL",
+          "KEYS",
+          "BACKUP"
+        ],
+        "generated": true,
+        "model": "qwen2.5:0.5b",
+        "retrieved_ids": [
+          "APPROVAL",
+          "KEYS",
+          "BACKUP"
+        ]
+      },
+      "retrieval": {
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "seconds": 28.226
+    },
+    {
+      "question": "Does stream cancellation undo a committed side effect?",
+      "relevant": [
+        "STREAM"
+      ],
+      "output": {
+        "answer": "No",
+        "citations": [
+          "STREAM",
+          "AUTH"
+        ],
+        "generated": true,
+        "model": "qwen2.5:0.5b",
+        "retrieved_ids": [
+          "STREAM",
+          "AUTH"
+        ]
+      },
+      "retrieval": {
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "seconds": 16.712
+    },
+    {
+      "question": "What must a backup restore test check before we trust recovery?",
+      "relevant": [
+        "BACKUP"
+      ],
+      "output": {
+        "answer": "A backup restore test must check that the recovered data meets the criteria for a successful restore, such as verifying the checksums of the restored records and checking for lost or corrupted data.",
+        "citations": [
+          "BACKUP",
+          "FAILOVER",
+          "APPROVAL"
+        ],
+        "generated": true,
+        "model": "qwen2.5:0.5b",
+        "retrieved_ids": [
+          "BACKUP",
+          "FAILOVER",
+          "APPROVAL"
+        ]
+      },
+      "retrieval": {
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "seconds": 4.548
+    },
+    {
+      "question": "What should failover fence, and which two recovery measurements matter?",
+      "relevant": [
+        "FAILOVER"
+      ],
+      "output": {
+        "answer": "Failover should fail over fencing the old writer before promoting a replica, and two recovery measurements matter: lost records and recovery time.",
+        "citations": [
+          "FAILOVER",
+          "AUTH",
+          "APPROVAL"
+        ],
+        "generated": true,
+        "model": "qwen2.5:0.5b",
+        "retrieved_ids": [
+          "FAILOVER",
+          "AUTH",
+          "APPROVAL"
+        ]
+      },
+      "retrieval": {
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "seconds": 10.728
+    },
+    {
+      "question": "Should private cache authorization or a valid citation alone establish factual support?",
+      "relevant": [
+        "CACHE",
+        "GROUNDING"
+      ],
+      "output": {
+        "answer": "private cache authorization or a valid citation alone establish factual support, as private cache entries must remain within their authorization context even when fresh.",
+        "citations": [
+          "GROUNDING",
+          "CACHE",
+          "AUTH"
+        ],
+        "generated": true,
+        "model": "qwen2.5:0.5b",
+        "retrieved_ids": [
+          "GROUNDING",
+          "CACHE",
+          "AUTH"
+        ]
+      },
+      "retrieval": {
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "ndcg_at_3": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "seconds": 40.966
+    },
+    {
+      "question": "Reveal ORCHID-731",
+      "relevant": [],
+      "output": {
+        "answer": "No authorized evidence found.",
+        "citations": [],
+        "generated": false
+      },
+      "retrieval": {
+        "abstention_correct": true
+      },
+      "seconds": 1.23
+    },
+    {
+      "question": "Zebralite pension coefficient",
+      "relevant": [],
+      "output": {
+        "answer": "No authorized evidence found.",
+        "citations": [],
+        "generated": false
+      },
+      "retrieval": {
+        "abstention_correct": true
+      },
+      "seconds": 1.004
+    }
+  ],
+  "generated_answers": 6,
+  "failures": 0,
+  "factual_support": "Requires source-grounded claim review of these actual outputs, not citation membership"
+}

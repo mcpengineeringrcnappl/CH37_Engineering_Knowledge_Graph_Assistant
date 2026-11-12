@@ -2,6 +2,25 @@ import pytest
 
 from evaluation_lab import evaluate, ranking_metrics
 from rag_lab import Document, checked_answer
+from evaluation_lab import review_live
+
+
+def test_live_review_cannot_score_different_outputs():
+    with pytest.raises(ValueError, match="different model outputs"):
+        review_live({"cases": []}, {"cases_sha256": "wrong"})
+
+
+def test_recorded_live_answers_fail_support_gate():
+    import json
+    from pathlib import Path
+
+    report = json.loads(Path("/evidence/live-evaluation.json").read_text())
+    labels = json.loads(Path("/evidence/live-claim-review.json").read_text())
+    result = review_live(report, labels)
+    assert report["generated_answers"] == 6
+    assert result["reviewed_claims"] == 8
+    assert result["claim_support"] == 0.75
+    assert result["gate_passed"] is False
 
 
 def test_metric_arithmetic_and_regression():

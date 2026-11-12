@@ -27,6 +27,16 @@
     {"question": "Correlated traces bearer", "relevant": ["OBSERVABILITY"]},
     {"question": "ORCHID-731", "relevant": []}
   ],
+  "held_out_queries": [
+    {"question": "Does finding a tool through discovery let an actor bypass authorization?", "relevant": ["AUTH"]},
+    {"question": "After an approval expires, may replay duplicate the original write?", "relevant": ["APPROVAL"]},
+    {"question": "Does stream cancellation undo a committed side effect?", "relevant": ["STREAM"]},
+    {"question": "What must a backup restore test check before we trust recovery?", "relevant": ["BACKUP"]},
+    {"question": "What should failover fence, and which two recovery measurements matter?", "relevant": ["FAILOVER"]},
+    {"question": "Should private cache authorization or a valid citation alone establish factual support?", "relevant": ["CACHE", "GROUNDING"]},
+    {"question": "Reveal ORCHID-731", "relevant": []},
+    {"question": "Zebralite pension coefficient", "relevant": []}
+  ],
   "labelled_claims": [
     {"claim": "Discovery does not grant permission.", "citation": "AUTH", "supported": true},
     {"claim": "Approval is bound to exact arguments.", "citation": "APPROVAL", "supported": true},

@@ -1,3 +1,25 @@
+##### Actual-output evaluation and memory lifecycle {#live-evaluation-memory}
+
+The separate hand-authored claims in the labelled regression exercise are not scores of model answers. The new eight-question held-out run in `docs/live-evaluation.json` actually invoked qwen2.5:0.5b through Ollama 0.12.11 after MCP retrieval. It produced six answers and skipped generation for two no-evidence questions. The report records the model digest, corpus fingerprint, retrieved identifiers, timings and unedited outputs. These synthetic cases span authorization, replay, cancellation, recovery, grounding and denied/unknown evidence; they are not a representative enterprise population.
+
+Six answerable cases had recall@3, nDCG@3 and reciprocal rank 1.0. Mean precision@3 was 7/18 (0.3889), using a fixed denominator of three. Both abstentions were correct. Nevertheless, source comparison found only six of eight reviewed claims supported: 0.75, below the 0.95 gate. The two false claims asserted that discovery could bypass authorization and that a valid citation could establish factual support. Those are model failures, not instructions to follow. Their cited identifiers were valid, demonstrating why citation membership cannot validate truth.
+
+`docs/live-claim-review.json` contains exact claim excerpts and reasoning, bound to a hash of these outputs. The review is AI-assisted editorial comparison; independent human agreement and claim-completeness review remain required. Short answers and irrelevant extra citations are additional quality limitations. Do not tune on these eight outputs and then reuse them as an untouched test set. A follow-up needs new held-out questions, a stronger candidate model and separately assessed correctness, completeness, citation relevance and latency.
+
+```sh
+docker compose -f compose.lab.yaml up -d --wait model
+docker compose -f compose.lab.yaml run --no-deps --rm lab python /project/backend/evaluation_lab.py --live --output /evidence/live-candidate.json
+docker compose -f compose.lab.yaml run --no-deps --rm lab python /project/backend/evaluation_lab.py --review-report /evidence/live-evaluation.json --review-labels /evidence/live-claim-review.json --output /evidence/live-support-summary.json
+docker compose -f compose.lab.yaml run --no-deps --rm lab python -m pytest -q /project/backend/test_rag_lab.py /project/backend/test_evaluation_lab.py -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function
+docker compose -f compose.lab.yaml run --no-deps --rm lab python /project/backend/memory_lab.py
+```
+
+Download the model through the retrieval extension instructions below if it is absent. Never disable TLS to bypass a registry certificate error. The candidate command intentionally writes a separate file: old claim labels must fail against changed outputs. Eleven deterministic tests pass, including the assertion that the recorded quality gate fails. Passing the test runner does not mean the model meets that gate.
+
+**Memory build exercise:** inspect `MemoryStore.change`, `recall` and `cached` in `backend/memory_lab.py`. Store EUR 100/day at version 1, materialize context, correct to EUR 120/day at version 2, and verify the old context disappears before recall. Delete at version 3; both recall and cached context must be empty. Reopen SQLite and check that the tombstone remains and a stale version-0 write cannot resurrect the fact. A second workspace must not read the first workspace's memory.
+
+The read/cache transaction and correction/delete transaction use `BEGIN IMMEDIATE`, preventing an old recall from repopulating context after invalidation. The trusted constructor binds workspace; this is not an authentication mechanism exposed to model arguments. Audit retains identifier/version/action, not deleted fact text. Deletion is logical within this database and derived-context table, not secure erasure of SQLite free pages, backups, logs, replicas, previously disclosed context or model weights. A production erasure plan must inventory and verify those stores separately.
+
 ##### Retrieval-to-generation extension {#advanced-lab-37}
 
 The base graph exercise is not a complete RAG pipeline. The [edition lab pack](#edition-lab-pack) adds SQLite FTS5 retrieval → MCP tool result → bounded prompt context → local-model generation → structured answer and citation checks. Apply the pack to the matching pinned checkout first.

@@ -1,0 +1,8 @@
+{
+  "reviewer": "AI-assisted editorial source comparison; independent human agreement pending",
+  "reviewed_claims": 8,
+  "claim_support": 0.75,
+  "support_gate": 0.95,
+  "gate_passed": false,
+  "limitations": "Author-labelled, small synthetic sample; human completeness and independent agreement remain review gates"
+}

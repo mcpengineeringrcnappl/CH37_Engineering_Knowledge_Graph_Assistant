@@ -23,7 +23,7 @@ services:
       MODEL_URL: http://model:11434
       RAG_MODEL: qwen2.5:0.5b
       LANGSMITH_TRACING: "false"
-    volumes: [./backend:/project/backend:ro]
+    volumes: [./backend:/project/backend:ro, ./docs:/evidence]
     command: [python, /project/backend/rag_lab.py]
     depends_on:
       model-init: {condition: service_completed_successfully}
